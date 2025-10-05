@@ -14,11 +14,7 @@
 
 ## Cài đặt
 
-
-1. Tải file `frpc-tcp-only.exe` (15.9MB)
-=======
 1. Tải file `frpc.exe` (15.9MB)
->>>>>>> 822d074 (update RÉADME)
 2. Đặt vào thư mục mong muốn
 3. Tạo file config `frpc.toml`
 
@@ -28,39 +24,6 @@
 
 ```bash
 # Sử dụng file config mặc định
-<<<<<<< HEAD
-.\frpc-tcp-only.exe -c frpc.toml
-
-# Sử dụng file config tùy chỉnh
-.\frpc-tcp-only.exe -c path\to\your\config.toml
-```
-
-### 2. Chạy với command line
-
-```bash
-# TCP proxy đơn giản
-.\frpc-tcp-only.exe tcp -s server.com -P 7000 -l 8080 -r 8080 -t your_token
-
-# Với TLS
-.\frpc-tcp-only.exe tcp -s server.com -P 7000 -l 8080 -r 8080 -t your_token --tls_enable
-
-# Với compression
-.\frpc-tcp-only.exe tcp -s server.com -P 7000 -l 8080 -r 8080 -t your_token --use_compression
-```
-
-### 3. Xem help
-
-```bash
-# Help chung
-.\frpc-tcp-only.exe --help
-
-# Help cho TCP command
-.\frpc-tcp-only.exe tcp --help
-
-# Verify config file
-.\frpc-tcp-only.exe verify -c frpc.toml
-```
-=======
 .\frpc.exe -c frpc.toml
 
 # Sử dụng file config tùy chỉnh
@@ -72,35 +35,6 @@
 
 ```toml
 # Server Configuration
-serverAddr = "your_server.com"
-serverPort = 7000
-
-# Authentication
-auth.token = "your_auth_token"
-
-# Logging
-log.level = "info"
-log.to = "console"
-
-# Transport
-transport.protocol = "tcp"
-transport.tls.enable = true
-
-# TCP Proxies
-[[proxies]]
-name = "web_server"
-type = "tcp"
-localIP = "127.0.0.1"
-localPort = 80
-remotePort = 8080
-
-[[proxies]]
-name = "ssh_tunnel"
-type = "tcp"
-localIP = "127.0.0.1"
-localPort = 22
-remotePort = 2222
-=======
 serverAddr = "38.60.253.199" # FRPS IP address 
 serverPort = 7000  # FRPS Listening Port to connect 
 
@@ -111,7 +45,6 @@ remotePort = 1080  # Socks5 proxy port to open
 
 [proxies.plugin]
 type = "socks5"
->>>>>>> 822d074 (update RÉADME)
 ```
 
 ### Các field cấu hình chính
@@ -139,41 +72,6 @@ type = "socks5"
 - `remotePort`: Port remote trên server
 
 ## Ví dụ sử dụng
-
-### 1. Expose web server local ra ngoài
-
-```toml
-[[proxies]]
-name = "my_website"
-type = "tcp"
-localIP = "127.0.0.1"
-localPort = 3000
-remotePort = 8080
-```
-
-### 2. SSH tunnel
-
-```toml
-[[proxies]]
-name = "ssh_access"
-type = "tcp"
-localIP = "127.0.0.1"
-localPort = 22
-remotePort = 2222
-```
-
-### 3. Database access
-
-```toml
-[[proxies]]
-name = "mysql_db"
-type = "tcp"
-localIP = "127.0.0.1"
-localPort = 3306
-remotePort = 3306
-```
-
-=======
 ## Troubleshooting
 
 ### Lỗi thường gặp
@@ -195,17 +93,10 @@ remotePort = 3306
 
 ```bash
 # Chạy với log level debug
-<<<<<<< HEAD
-.\frpc-tcp-only.exe -c frpc.toml --log_level debug
-
-# Verify config trước khi chạy
-.\frpc-tcp-only.exe verify -c frpc.toml
-=======
 .\frpc.exe -c frpc.toml --log_level debug
 
 # Verify config trước khi chạy
 .\frpc.exe verify -c frpc.toml
->>>>>>> 822d074 (update RÉADME)
 ```
 
 ## So sánh với phiên bản gốc
