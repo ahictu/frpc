@@ -14,7 +14,11 @@
 
 ## Cài đặt
 
+<<<<<<< HEAD
 1. Tải file `frpc-tcp-only.exe` (15.9MB)
+=======
+1. Tải file `frpc.exe` (15.9MB)
+>>>>>>> 822d074 (update RÉADME)
 2. Đặt vào thư mục mong muốn
 3. Tạo file config `frpc.toml`
 
@@ -24,6 +28,7 @@
 
 ```bash
 # Sử dụng file config mặc định
+<<<<<<< HEAD
 .\frpc-tcp-only.exe -c frpc.toml
 
 # Sử dụng file config tùy chỉnh
@@ -55,6 +60,12 @@
 # Verify config file
 .\frpc-tcp-only.exe verify -c frpc.toml
 ```
+=======
+.\frpc.exe -c frpc.toml
+
+# Sử dụng file config tùy chỉnh
+.\frpc.exe -c path\to\your\config.toml
+>>>>>>> 822d074 (update RÉADME)
 
 ## Cấu hình
 
@@ -62,6 +73,7 @@
 
 ```toml
 # Server Configuration
+<<<<<<< HEAD
 serverAddr = "your_server.com"
 serverPort = 7000
 
@@ -90,6 +102,18 @@ type = "tcp"
 localIP = "127.0.0.1"
 localPort = 22
 remotePort = 2222
+=======
+serverAddr = "38.60.253.199" # FRPS IP address 
+serverPort = 7000  # FRPS Listening Port to connect 
+
+[[proxies]]
+name = "plugin_socks5"
+type = "tcp"
+remotePort = 1080  # Socks5 proxy port to open 
+
+[proxies.plugin]
+type = "socks5"
+>>>>>>> 822d074 (update RÉADME)
 ```
 
 ### Các field cấu hình chính
@@ -117,6 +141,7 @@ remotePort = 2222
 - `remotePort`: Port remote trên server
 
 ## Ví dụ sử dụng
+<<<<<<< HEAD
 
 ### 1. Expose web server local ra ngoài
 
@@ -151,6 +176,8 @@ localPort = 3306
 remotePort = 3306
 ```
 
+=======
+>>>>>>> 822d074 (update RÉADME)
 ## Troubleshooting
 
 ### Lỗi thường gặp
@@ -172,10 +199,17 @@ remotePort = 3306
 
 ```bash
 # Chạy với log level debug
+<<<<<<< HEAD
 .\frpc-tcp-only.exe -c frpc.toml --log_level debug
 
 # Verify config trước khi chạy
 .\frpc-tcp-only.exe verify -c frpc.toml
+=======
+.\frpc.exe -c frpc.toml --log_level debug
+
+# Verify config trước khi chạy
+.\frpc.exe verify -c frpc.toml
+>>>>>>> 822d074 (update RÉADME)
 ```
 
 ## So sánh với phiên bản gốc
