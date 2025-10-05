@@ -65,7 +65,6 @@
 
 # Sử dụng file config tùy chỉnh
 .\frpc.exe -c path\to\your\config.toml
->>>>>>> 822d074 (update RÉADME)
 
 ## Cấu hình
 
