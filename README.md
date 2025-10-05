@@ -14,7 +14,7 @@
 
 ## Cài đặt
 
-<<<<<<< HEAD
+
 1. Tải file `frpc-tcp-only.exe` (15.9MB)
 =======
 1. Tải file `frpc.exe` (15.9MB)
@@ -73,7 +73,6 @@
 
 ```toml
 # Server Configuration
-<<<<<<< HEAD
 serverAddr = "your_server.com"
 serverPort = 7000
 
@@ -141,7 +140,6 @@ type = "socks5"
 - `remotePort`: Port remote trên server
 
 ## Ví dụ sử dụng
-<<<<<<< HEAD
 
 ### 1. Expose web server local ra ngoài
 
@@ -177,7 +175,6 @@ remotePort = 3306
 ```
 
 =======
->>>>>>> 822d074 (update RÉADME)
 ## Troubleshooting
 
 ### Lỗi thường gặp
